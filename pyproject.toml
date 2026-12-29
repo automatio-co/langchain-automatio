@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-automatio"
+version = "0.1.0"
+description = "Automatio tools for LangChain: hand web research to a separate agent, search the web, read pages, take screenshots"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Automatio", email = "support@automatio.ai" }]
+keywords = ["langchain", "agents", "web research", "web search", "automatio"]
+dependencies = ["langchain-core>=1.0,<2", "httpx>=0.27,<1"]
+
+[project.urls]
+Homepage = "https://automatio.ai"
+Documentation = "https://github.com/automatio-co/langchain-automatio#readme"
+Repository = "https://github.com/automatio-co/langchain-automatio"
+Issues = "https://github.com/automatio-co/langchain-automatio/issues"
+
+[dependency-groups]
+test = ["pytest>=8", "pytest-asyncio>=0.24", "langchain-tests>=1.0,<2", "ruff>=0.9", "mypy>=1.13"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "S"]
+ignore = ["E501"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.mypy]
+strict = true
